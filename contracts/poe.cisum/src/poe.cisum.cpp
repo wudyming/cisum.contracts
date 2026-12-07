@@ -66,8 +66,10 @@ void poe_cisum::addrewardact(const name& submitter, const name& reward_code, con
 }
 
 // 删除奖励配置（若已发放禁止删除）
-void poe_cisum::delrewardact(const name& reward_code) {
-    require_auth(get_self());
+void poe_cisum::delrewardact(const name& submitter,const name& reward_code) {
+    require_auth(submitter);
+    flonauth::checkrole_action checkrole(CISUMAUTH_CONTRACT, {get_self(), "active"_n});
+    checkrole.send(get_self(), submitter, "rewardactManage");
     rewardact_t::acts_idx acts(get_self(), get_self().value);
     auto byname = acts.get_index<"byname"_n>();
     auto it = byname.find(reward_code.value);

@@ -28,7 +28,7 @@ public:
 
     ACTION addrewardact(const name& submitter,const name& reward_code,const asset& points,const string& memo);
 
-    ACTION delrewardact(const name& reward_code);
+    ACTION delrewardact(const name& submitter,const name& reward_code);
 
     ACTION addoperator(const name& account);
 
